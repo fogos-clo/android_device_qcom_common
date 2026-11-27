@@ -131,7 +131,7 @@ MKDTIMG := $(HOST_OUT_EXECUTABLES)/mkdtimg$(HOST_EXECUTABLE_SUFFIX)
 possible_dtbo_dirs = $(TARGET_OUT_INTERMEDIATES)/KERNEL_OBJ/arch/arm64/boot/dts $(TARGET_OUT_INTERMEDIATES)/KERNEL_OBJ/arch/arm/boot/dts
 $(shell mkdir -p $(possible_dtbo_dirs))
 dtbo_dir = $(firstword $(wildcard $(possible_dtbo_dirs)))
-dtbo_objs = $(shell find $(dtbo_dir) -name \*.dtbo)
+dtbo_objs = $$(find $(dtbo_dir) -name '*.dtbo' | sort)
 
 define build-dtboimage-target
     $(call pretty,"Target dtbo image: $(BOARD_PREBUILT_DTBOIMAGE)")
