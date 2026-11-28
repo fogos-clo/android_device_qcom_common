@@ -630,23 +630,9 @@ install_symlink {
     symlink_target: "/mnt/vendor/persist/rfs/shared",
 }
 
-mkdir {
-    name: "vendor_bt_firmware_mountpoint",
-    dir: "bt_firmware",
-    vendor: true,
-}
-
-mkdir {
-    name: "vendor_dsp_mountpoint",
-    dir: "dsp",
-    vendor: true,
-}
-
-mkdir {
-    name: "vendor_firmware_mnt_mountpoint",
-    dir: "firmware_mnt",
-    vendor: true,
-}
+// bt_firmware, dsp, and firmware_mnt mountpoints are defined by
+// vendor/qcom/opensource/core-utils/build/AndroidBoardCommon.mk
+// when TARGET_FWK_SUPPORTS_FULL_VALUEADDS is true.
 
 mkdir {
     name: "vendor_firmware-modem_mountpoint",
